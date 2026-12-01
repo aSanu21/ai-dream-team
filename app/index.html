@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Project status and recent activity for Mona's team">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Mona's team</p>
+          <h1>Project Pulse</h1>
+        </div>
+        <p class="dashboard-summary" id="dashboard-summary" aria-live="polite">
+          Loading project activity...
+        </p>
+      </header>
+
+      <section class="project-grid" id="project-grid" aria-label="Project overview">
+        <p class="loading-state" id="loading-state">Loading projects...</p>
+      </section>
+    </main>
+
+    <script>
+      const projectGrid = document.getElementById("project-grid");
+      const dashboardSummary = document.getElementById("dashboard-summary");
+
+      function statusClass(status) {
+        return String(status).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      }
+
+      function createProjectCard(project) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const heading = document.createElement("h2");
+        heading.textContent = project.name;
+
+        const owner = document.createElement("p");
+        owner.className = "project-owner";
+        owner.textContent = `Owned by ${project.owner}`;
+
+        const meta = document.createElement("div");
+        meta.className = "project-meta";
+
+        const status = document.createElement("span");
+        status.className = `status-badge status-${statusClass(project.status)}`;
+        status.textContent = project.status;
+
+        const priority = document.createElement("span");
+        priority.className = "priority-badge";
+        priority.textContent = `Priority: ${project.priority}`;
+
+        meta.append(status, priority);
+
+        const activity = document.createElement("p");
+        activity.className = "recent-activity";
+        activity.innerHTML = `<strong>Recent activity</strong><span>${project.recentActivity}</span>`;
+
+        card.append(heading, owner, meta, activity);
+        return card;
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error(`Could not load project data (${response.status})`);
+          }
+
+          const data = await response.json();
+          if (!Array.isArray(data.projects)) {
+            throw new Error("Project data must contain a projects array");
+          }
+
+          projectGrid.replaceChildren();
+          data.projects.forEach((project) => {
+            projectGrid.append(createProjectCard(project));
+          });
+
+          dashboardSummary.textContent =
+            `${data.projects.length} project${data.projects.length === 1 ? "" : "s"} at a glance`;
+        } catch (error) {
+          projectGrid.replaceChildren();
+          const errorState = document.createElement("p");
+          errorState.className = "loading-state";
+          errorState.setAttribute("role", "alert");
+          errorState.textContent = `Unable to load Project Pulse data. ${error.message}`;
+          projectGrid.append(errorState);
+          dashboardSummary.textContent = "Project data unavailable";
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>

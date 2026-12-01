@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "Aurora Mobile",
+      "owner": "Maya Chen",
+      "status": "Active",
+      "recentActivity": "Completed onboarding usability review",
+      "priority": "High"
+    },
+    {
+      "name": "Atlas Analytics",
+      "owner": "Noah Williams",
+      "status": "At Risk",
+      "recentActivity": "Blocked by delayed warehouse migration",
+      "priority": "Critical"
+    },
+    {
+      "name": "Beacon Website",
+      "owner": "Priya Shah",
+      "status": "In Progress",
+      "recentActivity": "Published accessibility QA findings",
+      "priority": "Medium"
+    },
+    {
+      "name": "Cedar Workspace",
+      "owner": "Elias Romero",
+      "status": "Active",
+      "recentActivity": "Merged team permissions prototype",
+      "priority": "High"
+    },
+    {
+      "name": "Drift API",
+      "owner": "Jordan Kim",
+      "status": "At Risk",
+      "recentActivity": "Contract review awaiting final approval",
+      "priority": "High"
+    },
+    {
+      "name": "Evergreen Portal",
+      "owner": "Samira Patel",
+      "status": "Completed",
+      "recentActivity": "Released to all contributor workspaces",
+      "priority": "Low"
+    }
+  ]
+}
